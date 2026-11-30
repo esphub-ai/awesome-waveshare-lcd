@@ -1,0 +1,17 @@
+# IDF 5.5.4's component resolver checks dependency conditions from LVGL 9
+# while selecting LVGL 8. The prompts make the disabled values visible to it.
+menu "Unused LVGL 9 decoder options"
+
+config LV_USE_LIBJPEG_TURBO
+    bool "libjpeg-turbo (LVGL 9 only)"
+    default n
+
+config LV_USE_LIBPNG
+    bool "libpng (LVGL 9 only)"
+    default n
+
+config LV_USE_LZ4
+    bool "LZ4 (LVGL 9 only)"
+    default n
+
+endmenu
