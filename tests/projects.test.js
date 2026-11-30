@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { tmpdir } from "node:os";
@@ -16,6 +17,7 @@ import {
 import { detectImageContentType, supportedBoards, validateRepo } from "../scripts/validate.mjs";
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const repoRootDir = new URL("..", import.meta.url).pathname;
 
 function makeFakeAppBin({
   chipId = 9,
@@ -287,6 +289,17 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
       const uploaded = staged.get(parsed.app.upload_id);
       assert.ok(uploaded);
       assert.equal(sha256(uploaded.bytes), parsed.app.sha256);
+      if (parsed.partitions) {
+        for (const part of parsed.partitions) {
+          if (part.upload_id) {
+            const pUp = staged.get(part.upload_id);
+            assert.ok(pUp, `missing staged upload for partition ${part.label}`);
+            assert.equal(pUp.contentType, "application/octet-stream");
+            assert.equal(pUp.bytes.length, part.image_size);
+            assert.equal(sha256(pUp.bytes), part.sha256);
+          }
+        }
+      }
       res.statusCode = 201;
       res.end(
         JSON.stringify({
@@ -294,6 +307,8 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
           board_id: parsed.board_id,
           version: parsed.version,
           promoted: parsed.promote,
+          app_slot_size: parsed.app_slot_size ?? null,
+          partitions: parsed.partitions ?? [],
         }),
       );
       return;
@@ -382,6 +397,66 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
     assert.equal(release.status, 201);
     assert.equal(release.body.version, "0.1.0");
     assert.equal(release.body.promoted, true);
+    assert.equal(release.body.app_slot_size, null);
+    assert.deepEqual(release.body.partitions, []);
+
+    // Custom app_slot_size plus a raw partition image (ESP-SR model) and an empty tail partition.
+    const distPartDir = join(work, "dist-partitions");
+    await mkdir(join(distPartDir, "partitions"), { recursive: true });
+    const modelBytes = Buffer.alloc(4096, 0xaa);
+    await writeFile(join(distPartDir, "app.bin"), appBytes);
+    await writeFile(join(distPartDir, "partitions", "model.bin"), modelBytes);
+    const partitionedBuild = {
+      project_slug: "rgb-blink",
+      project_id: projectId,
+      board_id: "waveshare/esp32-s3-lcd-1-85",
+      soc: "esp32s3",
+      version: "0.2.0",
+      sdk_version: "9.1.0",
+      idf_version: "5.5.4",
+      source_revision: "f".repeat(40),
+      app_slot_size: 0x500000,
+      app: {
+        file: "app.bin",
+        size: appBytes.length,
+        sha256: sha256(appBytes),
+        elf_sha256: "12".repeat(32),
+      },
+      partitions: [
+        {
+          label: "model",
+          type: 1,
+          subtype: 0x82,
+          size: 0x5c3000,
+          file: "partitions/model.bin",
+          image_size: modelBytes.length,
+          sha256: sha256(modelBytes),
+        },
+        { label: "data", type: 1, subtype: 0x83, size: 0x100000 },
+      ],
+    };
+    await writeFile(join(distPartDir, "build.json"), JSON.stringify(partitionedBuild));
+    const partRelease = await publishReleaseDir({
+      dir: distPartDir,
+      apiUrl,
+      apiKey: "ak_test_personal_key",
+      promote: true,
+    });
+    assert.equal(partRelease.status, 201);
+    assert.equal(partRelease.body.app_slot_size, 0x500000);
+    assert.equal(partRelease.body.partitions.length, 2);
+    assert.equal(partRelease.body.partitions[0].label, "model");
+    assert.equal(partRelease.body.partitions[0].image_size, modelBytes.length);
+    assert.ok(partRelease.body.partitions[0].upload_id);
+    assert.equal(partRelease.body.partitions[1].label, "data");
+    assert.equal(partRelease.body.partitions[1].upload_id, undefined);
+
+    // A tampered partition image must be rejected before anything is uploaded.
+    await writeFile(join(distPartDir, "partitions", "model.bin"), Buffer.alloc(4096, 0xbb));
+    await assert.rejects(
+      publishReleaseDir({ dir: distPartDir, apiUrl, apiKey: "ak_test_personal_key", promote: true }),
+      /does not match image_size or sha256/,
+    );
 
     const tmpRepo = join(work, "repo");
     await mkdir(join(tmpRepo, "projects", "demo"), { recursive: true });
@@ -400,6 +475,103 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
     assert.equal(created[0].slug, "demo");
   } finally {
     server.close();
+    await rm(work, { recursive: true, force: true });
+  }
+});
+
+test("validateRepo accepts partitions.json and rejects reserved labels or oversized tails", async () => {
+  const work = await mkdtemp(join(tmpdir(), "esphub-partitions-test-"));
+  try {
+    const dir = join(work, "projects", "demo");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(work, "sdk.version"), "v9.1.0\n");
+    await writeFile(join(dir, "main.c"), "void app_main(void) {}\n");
+    await writeFile(
+      join(dir, "project.json"),
+      JSON.stringify({ name: "Demo", description: "Test", boards: ["waveshare/esp32-s3-lcd-1-85"] }),
+    );
+    const writeLayout = (layout) => writeFile(join(dir, "partitions.json"), JSON.stringify(layout));
+
+    await writeLayout({
+      app_slot_size: 0x500000,
+      partitions: [
+        { label: "model", subtype: "spiffs", size: 0x5c3000, image: true },
+        { label: "data", type: "data", subtype: "littlefs", size: 0x100000 },
+      ],
+    });
+    const { projects } = await validateRepo({ root: work, allowMissingId: true });
+    assert.deepEqual(projects[0].partitions, {
+      app_slot_size: 0x500000,
+      partitions: [
+        { label: "model", type: 1, subtype: 0x82, size: 0x5c3000, image: true },
+        { label: "data", type: 1, subtype: 0x83, size: 0x100000, image: false },
+      ],
+    });
+
+    const rejects = async (layout, pattern) => {
+      await writeLayout(layout);
+      await assert.rejects(validateRepo({ root: work, allowMissingId: true }), pattern);
+    };
+    await rejects({ app_slot_size: 0x500000, partitions: [{ label: "nvs", subtype: "nvs", size: 4096 }] }, /reserved/);
+    await rejects({ app_slot_size: 0x500001, partitions: [] }, /app_slot_size/);
+    await rejects({ app_slot_size: 0x800000, partitions: [{ label: "big", subtype: "fat", size: 0x600000 }] }, /exceeds/);
+    await rejects({ app_slot_size: 0x500000, partitions: [{ label: "m", subtype: "spiffs", size: 4096, image: "yes" }] }, /image/);
+    await rejects({ app_slot_size: 0x500000, partitions: [], extra: 1 }, /unexpected key/);
+  } finally {
+    await rm(work, { recursive: true, force: true });
+  }
+});
+
+test("build.py lays out custom tail partitions after the EspHub prefix", async () => {
+  const work = await mkdtemp(join(tmpdir(), "esphub-build-partitions-test-"));
+  try {
+    const script = `
+import json, sys
+sys.path.insert(0, "scripts")
+from pathlib import Path
+import build
+layout = json.loads(sys.argv[1])
+out, slot, tail = build.build_partitions(16, None, layout, Path(sys.argv[2]))
+print(json.dumps({"csv": out.read_text(), "slot": slot, "tail": tail}))
+try:
+    build.build_partitions(16, None, {"app_slot_size": 0x800000, "partitions": [{"label": "x", "subtype": "fat", "size": 0x600000}]}, Path(sys.argv[2]))
+except ValueError as error:
+    print("overflow:" + str(error))
+default_csv, default_slot, default_tail = build.build_partitions(16, None, None, Path(sys.argv[2]))
+print(json.dumps({"default_slot": default_slot, "default_tail": default_tail, "default_csv": default_csv.name}))
+`;
+    const layout = {
+      app_slot_size: 0x500000,
+      partitions: [
+        { label: "model", subtype: "spiffs", size: 0x5c3000, image: true },
+        { label: "data", subtype: "littlefs", size: 0x100000 },
+      ],
+    };
+    const output = execFileSync("python3", ["-c", script, JSON.stringify(layout), work], {
+      cwd: repoRootDir,
+      encoding: "utf8",
+    }).trim().split("\n");
+    const result = JSON.parse(output[0]);
+    assert.equal(result.slot, 0x500000);
+    const rows = result.csv.trim().split("\n").map((line) => line.split(","));
+    assert.deepEqual(rows.slice(-3), [
+      ["app", "app", "ota_2", "0x220000", "0x500000"],
+      ["model", "data", "spiffs", "0x720000", "0x5c3000"],
+      ["data", "data", "littlefs", "0xce3000", "0x100000"],
+    ]);
+    assert.deepEqual(
+      result.tail.map((p) => [p.label, p.subtype, p.offset, p.image]),
+      [
+        ["model", 0x82, 0x720000, true],
+        ["data", 0x83, 0xce3000, false],
+      ],
+    );
+    assert.match(output[1], /^overflow:Custom partition layout exceeds 16 MiB/);
+    const defaults = JSON.parse(output[2]);
+    assert.equal(defaults.default_slot, 0x800000);
+    assert.deepEqual(defaults.default_tail, []);
+    assert.equal(defaults.default_csv, "16mb.csv");
+  } finally {
     await rm(work, { recursive: true, force: true });
   }
 });
