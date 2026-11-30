@@ -66,3 +66,13 @@
  }
  
  
+--- a/examples/esp-idf/LCD_06_Music_Player/main/Audio_Driver/Audio_Driver.h
++++ b/examples/esp-idf/LCD_06_Music_Player/main/Audio_Driver/Audio_Driver.h
+@@ -1,7 +1,6 @@
+ #pragma once
+ #include "esp_log.h" 
+ #include "esp_check.h" 
+-#include "unity.h" 
+ #include "audio_player.h" 
+ #include "driver/gpio.h" 
+ #include "freertos/semphr.h" 
