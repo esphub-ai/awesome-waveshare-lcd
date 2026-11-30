@@ -1,0 +1,13 @@
+# IDF 5.5.4's component resolver checks dependency conditions from LVGL 9
+# while selecting the pinned LVGL 8 release. LVGL 8 does not use these libraries.
+config LV_USE_LIBJPEG_TURBO
+    bool
+    default n
+
+config LV_USE_LIBPNG
+    bool
+    default n
+
+config LV_USE_LZ4
+    bool
+    default n
