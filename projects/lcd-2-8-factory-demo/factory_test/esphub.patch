@@ -1,3 +1,17 @@
+diff --git a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/LVGL_UI/LVGL_Music.c b/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/LVGL_UI/LVGL_Music.c
+index 5a502b1..e5c90ef 100644
+--- a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/LVGL_UI/LVGL_Music.c
++++ b/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/LVGL_UI/LVGL_Music.c
+@@ -67,7 +67,8 @@ static lv_style_t style_title;
+ static bool first_Flag = false;
+ 
+ 
+-lv_obj_t *Simulated_panel2[100];
++/* Five fixed controls plus the 100 supported tracks. */
++lv_obj_t *Simulated_panel2[105];
+ size_t Simulated_panel2_Size;
+ 
+ LV_IMG_DECLARE(img_lv_demo_music_btn_list_play);
 diff --git a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/SD_Card/SD_MMC.c b/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/SD_Card/SD_MMC.c
 index 756ce7c..5ab32ab 100644
 --- a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/SD_Card/SD_MMC.c
@@ -20,6 +34,28 @@ index 756ce7c..5ab32ab 100644
          .max_files = 5,
          .allocation_unit_size = 16 * 1024
      };
+diff --git a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Simulated_Gesture/Simulated_Gesture.c b/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Simulated_Gesture/Simulated_Gesture.c
+index 4aff182..bd6b4f7 100644
+--- a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Simulated_Gesture/Simulated_Gesture.c
++++ b/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Simulated_Gesture/Simulated_Gesture.c
+@@ -63,7 +63,7 @@ void TouchTask(void *parameter) {
+   Page_Number = sizeof(panel_size) / sizeof(size_t);
+   uint8_t Old_Button = 0;
+   while(1){
+-    if(BOOT_KEY_State == SINGLE_CLICK){      
++    if(BOOT_KEY_State == SINGLE_CLICK && panel_size[current_Page_sequence] != 0){      
+       Del_Style_Label(current_obj, &style_checked);                                       // Clear selected style
+       if(Old_Button == 2){
+         current_obj_sequence ++;                                                          // Next OBJ
+@@ -80,7 +80,7 @@ void TouchTask(void *parameter) {
+       lv_obj_t *screen = lv_scr_act();
+       lv_obj_invalidate(screen);
+     }
+-    else if(BOOT_KEY_State == DOUBLE_CLICK){  
++    else if(BOOT_KEY_State == DOUBLE_CLICK && panel_size[current_Page_sequence] != 0){  
+       if(current_obj_sequence == 0)
+         current_obj_sequence = panel_size[current_Page_sequence];
+       current_obj_sequence --;
 diff --git a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Wireless/Wireless.c b/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Wireless/Wireless.c
 index c04bd0b..e0acf62 100644
 --- a/examples/esp-idf/ESP32-S3-LCD-2.8-Test/main/Wireless/Wireless.c
