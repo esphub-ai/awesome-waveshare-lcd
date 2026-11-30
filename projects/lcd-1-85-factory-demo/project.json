@@ -1,0 +1,22 @@
+{
+  "id": "3d2051b0-7b8a-4c03-ae28-d2bb6f4f5039",
+  "name": "ESP32-S3-LCD-1.85 Factory Demo",
+  "description": "Official Waveshare diagnostic firmware with an LVGL status page, SD-card MP3 player, and ESP-SR voice commands.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-1-85"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-1.85/tree/ab2d0dd6e939d30537dff43f2e8f0283e0b021c1/examples/esp-idf/ESP32-S3-LCD-1.85-Test",
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/status.png"
+    }
+  ]
+}
