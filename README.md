@@ -26,7 +26,7 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 - `waveshare/esp32-s3-lcd-5b`
 - `waveshare/esp32-s3-lcd-driver-board`
 
-## Projects (16)
+## Projects (18)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -41,8 +41,10 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 | `lcd-1-47b-hello-display` | ESP32-S3-LCD-1.47B Hello Display | `waveshare/esp32-s3-lcd-1-47b` |
 | `lcd-1-69-hello-display` | ESP32-S3-LCD-1.69 Hello Display | `waveshare/esp32-s3-lcd-1-69` |
 | `lcd-1-85-hello-display` | ESP32-S3-LCD-1.85 Hello Display | `waveshare/esp32-s3-lcd-1-85` |
+| `lcd-1-9-factory-demo` | ESP32-S3-LCD-1.9 Factory Demo | `waveshare/esp32-s3-lcd-1-9` |
 | `lcd-2-hello-display` | ESP32-S3-LCD-2 Hello Display | `waveshare/esp32-s3-lcd-2` |
 | `lcd-2-8-hello-display` | ESP32-S3-LCD-2.8 Hello Display | `waveshare/esp32-s3-lcd-2-8` |
+| `lcd-3-16-factory-demo` | ESP32-S3-LCD-3.16 Factory Demo | `waveshare/esp32-s3-lcd-3-16` |
 | `lcd-driver-board-hello-display` | ESP32-S3-LCD-Driver-Board Hello Display | `waveshare/esp32-s3-lcd-driver-board` |
 | `c3-lcd-chip-info` | ESP32-C3 LCD Chip Info | `waveshare/esp32-c3-lcd-0-71`, `waveshare/esp32-c3-lcd-1-47` |
 | `c6-lcd-1-47-chip-info` | ESP32-C6-LCD-1.47 Chip Info | `waveshare/esp32-c6-lcd-1-47` |

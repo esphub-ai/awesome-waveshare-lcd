@@ -1,0 +1,75 @@
+--- a/02_Example/ESP-IDF/08_FactoryProgram/components/user_app/user_app.c
++++ b/02_Example/ESP-IDF/08_FactoryProgram/components/user_app/user_app.c
+@@ -12,7 +12,7 @@
+ #include "qmi8658c.h"
+ #include "sd_card_bsp.h"
+ #include "ble_scan_bsp.h"
+-#include "esp_wifi_bsp.h"
++#include "esp_wifi.h"
+ #include "esp_log.h"
+ 
+ static const char *TAG = "user_app";
+@@ -54,36 +54,15 @@
+   xTaskCreate(example_scan_task, "example_scan_task", 3 * 1024, &guider_ui, 2, NULL);        //快速扫描WIFI BLE 事件
+   clock_init();
+ }
+-//wifi :1 ble:0
+-void esp_wifi_ble_setscan(uint8_t mode)
+-{
+-  static uint8_t wifi_ble_flag = 0;
+-  if(mode != wifi_ble_flag)
+-  {
+-    if(mode) //wifi 需要释放ble
+-    {
+-      ble_scan_Deinit();
+-      espwifi_Init();
+-    }
+-    else
+-    {
+-      espwifi_Deinit();
+-      ble_scan_Init();
+-    }
+-    wifi_ble_flag = mode;
+-  }
+-}
+ void example_scan_task(void *arg)
+ {
+   lv_ui *ui = (lv_ui *)arg;
+-  nvs_flash_Init();
+   ble_scan_class_init();
+   ble_scan_Init();
+   ble_scan_setconf();
+   uint8_t mac[6];
+   uint8_t connt = 0;
+   char lv_buf_set[30] = {0};
+-  //espwifi_Init();
+   lv_label_set_text(ui->screen_label_12, ".....");
+   lv_label_set_text(ui->screen_label_14, ".....");
+   for(;xQueueReceive(ble_Queue,mac,3500) == pdTRUE;)
+@@ -95,14 +74,20 @@
+   sprintf(lv_buf_set,"%d,T",connt);
+   lv_label_set_text(ui->screen_label_12, lv_buf_set);
+   connt = 0;
+-  esp_wifi_ble_setscan(1);
+-  ESP_ERROR_CHECK_WITHOUT_ABORT(esp_wifi_scan_start(NULL,true));               //扫描可用AP
+-  ESP_ERROR_CHECK_WITHOUT_ABORT(esp_wifi_scan_get_ap_num(&connt));
++  ble_scan_Deinit();
++  uint16_t ap_count = 0;
++  bool scan_ok = esp_wifi_scan_start(NULL, true) == ESP_OK;
++  if (scan_ok) {
++    scan_ok = esp_wifi_scan_get_ap_num(&ap_count) == ESP_OK;
++    esp_wifi_clear_ap_list();
++  }
+   vTaskDelay(pdMS_TO_TICKS(5000));
+-  sprintf(lv_buf_set,"%d,T",connt);
++  if (scan_ok) {
++    snprintf(lv_buf_set, sizeof(lv_buf_set), "%u,T", ap_count);
++  } else {
++    snprintf(lv_buf_set, sizeof(lv_buf_set), "Scan failed");
++  }
+   lv_label_set_text(ui->screen_label_14, lv_buf_set);
+-  connt = 0;
+-  espwifi_Deinit();
+   vTaskDelete(NULL);
+ }
+ static void screen_btn_event_handler (lv_event_t *e)

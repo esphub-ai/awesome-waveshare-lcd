@@ -1,0 +1,3 @@
+dependencies:
+  waveshare_guider:
+    path: "${EH_PROJECT_DIR}/waveshare_guider"
