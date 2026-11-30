@@ -1,0 +1,79 @@
+diff --git a/ESP-IDF/03_FactoryProgram/components/app_bsp/app_bsp.c b/ESP-IDF/03_FactoryProgram/components/app_bsp/app_bsp.c
+index dadf0b8..53c8c14 100644
+--- a/ESP-IDF/03_FactoryProgram/components/app_bsp/app_bsp.c
++++ b/ESP-IDF/03_FactoryProgram/components/app_bsp/app_bsp.c
+@@ -9,7 +9,8 @@
+ #include "sd_card_bsp.h"
+ #include "adc_bsp.h"
+ #include "ble_scan_bsp.h"
+-#include "esp_wifi_bsp.h"
++#include "eh_agent_ext.h"
++#include <stdlib.h>
+ #include "esp_log.h"
+ #include "esp_err.h"
+ static char *TAG = "userApp";
+@@ -33,35 +34,15 @@ void app_Init(void)
+   xTaskCreate(example_scan_task, "example_scan_task", 3 * 1024, &guider_ui, 2, NULL);      //快速扫描WIFI BLE 事件
+ }
+ #if 1
+-void esp_wifi_ble_setscan(uint8_t mode)
+-{
+-  static uint8_t wifi_ble_flag = 0;
+-  if(mode != wifi_ble_flag)
+-  {
+-    if(mode) //wifi 需要释放ble
+-    {
+-      ble_scan_Deinit();
+-      espwifi_Init();
+-    }
+-    else
+-    {
+-      espwifi_Deinit();
+-      ble_scan_Init();
+-    }
+-    wifi_ble_flag = mode;
+-  }
+-}
+ void example_scan_task(void *arg)
+ {
+   lv_ui *ui = (lv_ui *)arg;
+-  nvs_flash_Init();
+   ble_scan_class_init();
+   ble_scan_Init();
+   ble_scan_setconf();
+   uint8_t mac[6];
+-  uint8_t connt = 0;
++  unsigned int connt = 0;
+   char lv_buf_set[30] = {0};
+-  //espwifi_Init();
+   lv_label_set_text(ui->screen_label_16, ".....");
+   lv_label_set_text(ui->screen_label_18, ".....");
+   for(;xQueueReceive(ble_Queue,mac,3500) == pdTRUE;)
+@@ -70,17 +51,18 @@ void example_scan_task(void *arg)
+     connt++;
+     vTaskDelay(pdMS_TO_TICKS(20));
+   }
+-  sprintf(lv_buf_set,"%d,T",connt);
++  sprintf(lv_buf_set,"%u,T",connt);
+   lv_label_set_text(ui->screen_label_16, lv_buf_set);
+-  connt = 0;
+-  esp_wifi_ble_setscan(1);
+-  ESP_ERROR_CHECK_WITHOUT_ABORT(esp_wifi_scan_start(NULL,true));               //扫描可用AP
+-  ESP_ERROR_CHECK_WITHOUT_ABORT(esp_wifi_scan_get_ap_num(&connt));
+-  vTaskDelay(pdMS_TO_TICKS(5000));
+-  sprintf(lv_buf_set,"%d,T",connt);
++  ble_scan_Deinit();
++  const int capacity = 64;
++  eh_ap_t *aps = calloc(capacity, sizeof(*aps));
++  int count = aps ? eh_wifi_scan(aps, capacity, 20000) : -1;
++  free(aps);
++  if (count >= 0)
++    snprintf(lv_buf_set, sizeof(lv_buf_set), "%d,T", count);
++  else
++    snprintf(lv_buf_set, sizeof(lv_buf_set), "NULL,F");
+   lv_label_set_text(ui->screen_label_18, lv_buf_set);
+-  connt = 0;
+-  espwifi_Deinit();
+   vTaskDelete(NULL);
+ }
+ void user_app_sd_read(lv_ui *obj)

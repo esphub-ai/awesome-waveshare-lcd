@@ -1,0 +1,22 @@
+{
+  "id": "6e8ec696-cad2-4c42-ac9a-848831047cc4",
+  "name": "ESP32-S3-LCD-1.3 Factory Demo",
+  "description": "Official Waveshare ESP-IDF factory firmware with RGB display test and onboard SD, IMU, ADC, Wi-Fi and Bluetooth diagnostics.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-1-3"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-1.3/ESP32-S3-LCD-1.3-Demo.zip",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/rgb-test.png"
+    }
+  ]
+}

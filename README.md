@@ -26,7 +26,7 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 - `waveshare/esp32-s3-lcd-5b`
 - `waveshare/esp32-s3-lcd-driver-board`
 
-## Projects (24)
+## Projects (28)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -35,25 +35,29 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 | `lcd-5-display-color-bars` | ESP32-S3-LCD-5 Display Color Bars | `waveshare/esp32-s3-lcd-5` |
 | `lcd-5b-display-color-bars` | ESP32-S3-LCD-5B Display Color Bars | `waveshare/esp32-s3-lcd-5b` |
 | `dualeye-lcd-1-28-hello-display` | ESP32-S3-DualEye-LCD-1.28 Hello Display | `waveshare/esp32-s3-dualeye-lcd-1-28` |
-| `lcd-0-85-factory-demo` | ESP32-S3-LCD-0.85 Factory Demo | `waveshare/esp32-s3-lcd-0-85` |
 | `lcd-1-28-hello-display` | ESP32-S3-LCD-1.28 Hello Display | `waveshare/esp32-s3-lcd-1-28` |
 | `lcd-1-3-hello-display` | ESP32-S3-LCD-1.3 Hello Display | `waveshare/esp32-s3-lcd-1-3` |
 | `lcd-1-47-hello-display` | ESP32-S3-LCD-1.47 Hello Display | `waveshare/esp32-s3-lcd-1-47` |
 | `lcd-1-47b-hello-display` | ESP32-S3-LCD-1.47B Hello Display | `waveshare/esp32-s3-lcd-1-47b` |
-| `lcd-1-54-factory-demo` | ESP32-S3-LCD-1.54 Factory Demo | `waveshare/esp32-s3-lcd-1-54` |
 | `lcd-1-69-hello-display` | ESP32-S3-LCD-1.69 Hello Display | `waveshare/esp32-s3-lcd-1-69` |
 | `lcd-1-85-hello-display` | ESP32-S3-LCD-1.85 Hello Display | `waveshare/esp32-s3-lcd-1-85` |
-| `lcd-1-9-factory-demo` | ESP32-S3-LCD-1.9 Factory Demo | `waveshare/esp32-s3-lcd-1-9` |
 | `lcd-2-hello-display` | ESP32-S3-LCD-2 Hello Display | `waveshare/esp32-s3-lcd-2` |
 | `lcd-2-8-hello-display` | ESP32-S3-LCD-2.8 Hello Display | `waveshare/esp32-s3-lcd-2-8` |
-| `lcd-3-16-factory-demo` | ESP32-S3-LCD-3.16 Factory Demo | `waveshare/esp32-s3-lcd-3-16` |
 | `lcd-driver-board-hello-display` | ESP32-S3-LCD-Driver-Board Hello Display | `waveshare/esp32-s3-lcd-driver-board` |
 | `c3-lcd-chip-info` | ESP32-C3 LCD Chip Info | `waveshare/esp32-c3-lcd-0-71`, `waveshare/esp32-c3-lcd-1-47` |
 | `c6-lcd-1-47-chip-info` | ESP32-C6-LCD-1.47 Chip Info | `waveshare/esp32-c6-lcd-1-47` |
+| `lcd-1-3-factory-demo` | ESP32-S3-LCD-1.3 Factory Demo | `waveshare/esp32-s3-lcd-1-3` |
+| `lcd-2-8-factory-demo` | ESP32-S3-LCD-2.8 Factory Demo | `waveshare/esp32-s3-lcd-2-8` |
+| `lcd-2-8b-factory-demo` | ESP32-S3-LCD-2.8B Factory Demo | `waveshare/esp32-s3-lcd-2-8b` |
+| `lcd-2-8c-factory-demo` | ESP32-S3-LCD-2.8C Factory Demo | `waveshare/esp32-s3-lcd-2-8c` |
+| `lcd-1-9-factory-demo` | ESP32-S3-LCD-1.9 Factory Demo | `waveshare/esp32-s3-lcd-1-9` |
+| `lcd-3-16-factory-demo` | ESP32-S3-LCD-3.16 Factory Demo | `waveshare/esp32-s3-lcd-3-16` |
 | `lcd-1-69-lvgl-demo` | ESP32-S3-LCD-1.69 LVGL Widgets Demo | `waveshare/esp32-s3-lcd-1-69` |
 | `lcd-2-lvgl-demo` | ESP32-S3-LCD-2 LVGL Music Demo | `waveshare/esp32-s3-lcd-2` |
 | `lcd-5-lvgl-demo` | ESP32-S3-LCD-5 LVGL v9 Widgets Demo | `waveshare/esp32-s3-lcd-5` |
 | `lcd-5b-lvgl-demo` | ESP32-S3-LCD-5B LVGL v9 Widgets Demo | `waveshare/esp32-s3-lcd-5b` |
+| `lcd-0-85-factory-demo` | ESP32-S3-LCD-0.85 Factory Demo | `waveshare/esp32-s3-lcd-0-85` |
+| `lcd-1-54-factory-demo` | ESP32-S3-LCD-1.54 Factory Demo | `waveshare/esp32-s3-lcd-1-54` |
 
 ## Return to EspHub Bootloader
 

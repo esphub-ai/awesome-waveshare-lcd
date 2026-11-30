@@ -1,0 +1,22 @@
+{
+  "id": "c30d8fdd-b2f5-403f-8e6e-e7229b51b197",
+  "name": "ESP32-S3-LCD-2.8C Factory Demo",
+  "description": "Official Waveshare ESP-IDF factory firmware for the non-touch model, with board diagnostics, buzzer and backlight controls.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-2-8c"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-2.8C/ESP32-S3-LCD-2.8C-Demo.zip",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/controls.png"
+    }
+  ]
+}

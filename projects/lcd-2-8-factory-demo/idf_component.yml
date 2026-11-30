@@ -1,0 +1,3 @@
+dependencies:
+  factory_test:
+    path: "${EH_PROJECT_DIR}/factory_test"
