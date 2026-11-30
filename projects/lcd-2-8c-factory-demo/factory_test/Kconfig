@@ -1,0 +1,17 @@
+menu "Waveshare LCD factory display"
+
+    config EXAMPLE_DOUBLE_FB
+        bool "Use two RGB framebuffers"
+        default n
+
+    config EXAMPLE_USE_BOUNCE_BUFFER
+        bool "Use RGB DMA bounce buffers"
+        depends on !EXAMPLE_DOUBLE_FB
+        default y
+
+    config EXAMPLE_AVOID_TEAR_EFFECT_WITH_SEM
+        bool "Synchronize LVGL screen updates with VSYNC"
+        depends on !EXAMPLE_DOUBLE_FB
+        default y
+
+endmenu
