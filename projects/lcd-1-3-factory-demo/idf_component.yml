@@ -1,0 +1,3 @@
+dependencies:
+  factory_program:
+    path: "${EH_PROJECT_DIR}/factory_program"

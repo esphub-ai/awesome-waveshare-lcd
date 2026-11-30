@@ -1,0 +1,25 @@
+{
+  "id": "62d44ea6-e442-4d5c-b6f3-69ef68b92604",
+  "name": "ESP32-S3-LCD-2.8 Factory Demo",
+  "description": "Official Waveshare ESP-IDF factory firmware with board diagnostics and an SD card MP3 player.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-2-8"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-2.8/tree/da25c9420dbd0be8c6a05fc156b87316efd8c370/examples/esp-idf/ESP32-S3-LCD-2.8-Test",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/music.png"
+    },
+    {
+      "file": "images/controls.png"
+    }
+  ]
+}
