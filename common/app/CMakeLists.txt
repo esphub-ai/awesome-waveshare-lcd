@@ -27,6 +27,11 @@ endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(${EH_APP_NAME})
 
+if(EH_VENDOR_ENTRY_COMPONENT)
+    idf_component_get_property(main_library main COMPONENT_LIB)
+    target_link_libraries(${main_library} PRIVATE idf::${EH_VENDOR_ENTRY_COMPONENT})
+endif()
+
 if(EH_M5_BOARD_ID)
     foreach(component m5stack__m5gfx m5stack__m5unified main)
         idf_component_get_property(library ${component} COMPONENT_LIB)
