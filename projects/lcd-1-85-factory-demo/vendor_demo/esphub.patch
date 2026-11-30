@@ -68,3 +68,13 @@
  }
  
  
+--- a/examples/esp-idf/ESP32-S3-LCD-1.85-Test/main/Audio_Driver/PCM5101.h
++++ b/examples/esp-idf/ESP32-S3-LCD-1.85-Test/main/Audio_Driver/PCM5101.h
+@@ -2,7 +2,6 @@
+ 
+ #include "esp_log.h" 
+ #include "esp_check.h" 
+-#include "unity.h" 
+ #include "audio_player.h" 
+ #include "driver/gpio.h" 
+ #include "freertos/semphr.h" 
