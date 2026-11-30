@@ -13,7 +13,10 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     endif()
 
     set(demo "${waveshare_test_SOURCE_DIR}/ESP-IDF/ESP32-S3-LCD-2.8B-Test/main")
+    # LVGL 8.2's registry component omits the logo used by the factory UI.
+    set(logo "${demo}/../components/lvgl__lvgl/demos/widgets/assets/img_lvgl_logo.c")
     set(sources
+        "${logo}"
         "${demo}/main.c"
         "${demo}/EXIO/TCA9554PWR.c"
         "${demo}/LCD_Driver/ST7701S.c"
@@ -44,6 +47,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         "${demo}/Button_Driver"
         "${demo}/Simulated_Gesture"
         "${demo}/.")
+    set_source_files_properties("${logo}" PROPERTIES COMPILE_DEFINITIONS "LV_USE_DEMO_WIDGETS=1")
     set_source_files_properties("${demo}/main.c"
         PROPERTIES COMPILE_DEFINITIONS "app_main=waveshare_factory_main")
 endif()
