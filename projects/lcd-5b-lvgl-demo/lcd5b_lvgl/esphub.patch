@@ -1,0 +1,80 @@
+diff --git a/examples/ESP-IDF/09_lvgl_v9_demo/main/main.c b/examples/ESP-IDF/09_lvgl_v9_demo/main/main.c
+--- a/examples/ESP-IDF/09_lvgl_v9_demo/main/main.c
++++ b/examples/ESP-IDF/09_lvgl_v9_demo/main/main.c
+@@ -2,12 +2,12 @@
+ 
+ #include "esp_log.h"
+ #include "esp_lv_adapter.h"
+-#include "lv_demos.h"
++void waveshare_demo_start(void);
+ #include "waveshare_rgb_lcd_port.h"
+ 
+ static const char *TAG = "lvgl9_demo";
+ 
+-void app_main(void)
++void waveshare_demo_main(void)
+ {
+     const esp_lv_adapter_rotation_t rotation = ESP_LV_ADAPTER_ROTATE_0;
+     const esp_lv_adapter_tear_avoid_mode_t tear_mode = ESP_LV_ADAPTER_TEAR_AVOID_MODE_DEFAULT_RGB;
+@@ -48,7 +48,7 @@
+ 
+     ESP_LOGI(TAG, "Starting LVGL widgets demo");
+     if (esp_lv_adapter_lock(-1) == ESP_OK) {
+-        lv_demo_widgets();
++        waveshare_demo_start();
+         esp_lv_adapter_unlock();
+     }
+ }
+diff --git a/examples/ESP-IDF/09_lvgl_v9_demo/main/waveshare_demo.c b/examples/ESP-IDF/09_lvgl_v9_demo/main/waveshare_demo.c
+new file mode 100644
+--- /dev/null
++++ b/examples/ESP-IDF/09_lvgl_v9_demo/main/waveshare_demo.c
+@@ -0,0 +1,6 @@
++#include "demos/lv_demos.h"
++
++void waveshare_demo_start(void)
++{
++    lv_demo_widgets();
++}
+diff --git a/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.h b/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.h
+--- a/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.h
++++ b/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.h
+@@ -13,8 +13,8 @@
+ extern "C" {
+ #endif
+ 
+-#define EXAMPLE_USE_1024_600_LCD    0
+-#define EXAMPLE_USE_TOUCH           1
++#define EXAMPLE_USE_1024_600_LCD    1
++#define EXAMPLE_USE_TOUCH           0
+ 
+ #if EXAMPLE_USE_1024_600_LCD
+ #define EXAMPLE_LCD_H_RES           1024
+diff --git a/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.c b/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.c
+--- a/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.c
++++ b/examples/ESP-IDF/09_lvgl_v9_demo/components/waveshare_rgb_lcd_port.c
+@@ -4,7 +4,6 @@
+ #include "driver/gpio.h"
+ #include "driver/i2c.h"
+ #include "esp_lcd_panel_io.h"
+-#include "esp_lcd_touch_gt911.h"
+ #include "esp_log.h"
+ #include "esp_rom_sys.h"
+ 
+@@ -55,6 +54,7 @@
+     return ch422g_write(0x24, 0x01);
+ }
+ 
++#if EXAMPLE_USE_TOUCH
+ static esp_err_t touch_reset_gpio_init(void)
+ {
+     const gpio_config_t io_conf = {
+@@ -82,6 +82,8 @@
+ 
+     return ESP_OK;
+ }
++
++#endif
+ 
+ esp_err_t waveshare_rgb_lcd_backlight_on(void)
+ {

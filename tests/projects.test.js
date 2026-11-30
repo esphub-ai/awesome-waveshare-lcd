@@ -63,6 +63,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-1-47-hello-display",
     "lcd-1-47b-hello-display",
     "lcd-1-69-hello-display",
+    "lcd-1-69-lvgl-demo",
     "lcd-1-85-hello-display",
     "lcd-1-9-factory-demo",
     "lcd-2-8-factory-demo",
@@ -71,9 +72,12 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "lcd-2-8c-display-color-bars",
     "lcd-2-8c-factory-demo",
     "lcd-2-hello-display",
+    "lcd-2-lvgl-demo",
     "lcd-3-16-factory-demo",
     "lcd-5-display-color-bars",
+    "lcd-5-lvgl-demo",
     "lcd-5b-display-color-bars",
+    "lcd-5b-lvgl-demo",
     "lcd-driver-board-hello-display",
   ];
   assert.equal(projects.length, expectedSlugs.length);
@@ -90,7 +94,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 24);
+  assert.equal(totalTargets, 28);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
@@ -112,7 +116,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 24);
+  assert.equal(initial.buildTargets.length, 28);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -145,7 +149,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 24);
+  assert.equal(sharedEdit.buildTargets.length, 28);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -167,7 +171,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 24);
+  assert.equal(tagged.buildTargets.length, 28);
   assert.equal(tagged.publish, true);
 });
 

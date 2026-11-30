@@ -1,0 +1,46 @@
+diff --git a/examples/esp-idf/06_lvgl_example/main/main.c b/examples/esp-idf/06_lvgl_example/main/main.c
+--- a/examples/esp-idf/06_lvgl_example/main/main.c
++++ b/examples/esp-idf/06_lvgl_example/main/main.c
+@@ -13,12 +13,11 @@
+ #include "driver/spi_master.h"
+ #include "driver/gpio.h"
+ #include "driver/ledc.h"
+-#include "driver/i2c.h"
+ 
+ #include "esp_log.h"
+ 
+ #include "lvgl.h"
+-#include "demos/lv_demos.h"
++void waveshare_demo_start(void);
+ 
+ #define EXAMPLE_PIN_NUM_SCLK 39
+ #define EXAMPLE_PIN_NUM_MOSI 38
+@@ -269,7 +268,7 @@
+     }
+ }
+ 
+-void app_main(void)
++void waveshare_demo_main(void)
+ {
+     lvgl_api_mux = xSemaphoreCreateRecursiveMutex();
+     lv_init();
+@@ -283,7 +282,7 @@
+         // lv_demo_widgets();
+         // lv_demo_benchmark();
+         // lv_demo_keypad_encoder();
+-        lv_demo_music();
++        waveshare_demo_start();
+         // lv_demo_stress();
+         lvgl_unlock();
+     }
+diff --git a/examples/esp-idf/06_lvgl_example/main/waveshare_demo.c b/examples/esp-idf/06_lvgl_example/main/waveshare_demo.c
+new file mode 100644
+--- /dev/null
++++ b/examples/esp-idf/06_lvgl_example/main/waveshare_demo.c
+@@ -0,0 +1,6 @@
++#include "demos/lv_demos.h"
++
++void waveshare_demo_start(void)
++{
++    lv_demo_music();
++}

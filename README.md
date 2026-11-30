@@ -26,7 +26,7 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 - `waveshare/esp32-s3-lcd-5b`
 - `waveshare/esp32-s3-lcd-driver-board`
 
-## Projects (22)
+## Projects (26)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -52,6 +52,10 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 | `lcd-2-8c-factory-demo` | ESP32-S3-LCD-2.8C Factory Demo | `waveshare/esp32-s3-lcd-2-8c` |
 | `lcd-1-9-factory-demo` | ESP32-S3-LCD-1.9 Factory Demo | `waveshare/esp32-s3-lcd-1-9` |
 | `lcd-3-16-factory-demo` | ESP32-S3-LCD-3.16 Factory Demo | `waveshare/esp32-s3-lcd-3-16` |
+| `lcd-1-69-lvgl-demo` | ESP32-S3-LCD-1.69 LVGL Widgets Demo | `waveshare/esp32-s3-lcd-1-69` |
+| `lcd-2-lvgl-demo` | ESP32-S3-LCD-2 LVGL Music Demo | `waveshare/esp32-s3-lcd-2` |
+| `lcd-5-lvgl-demo` | ESP32-S3-LCD-5 LVGL v9 Widgets Demo | `waveshare/esp32-s3-lcd-5` |
+| `lcd-5b-lvgl-demo` | ESP32-S3-LCD-5B LVGL v9 Widgets Demo | `waveshare/esp32-s3-lcd-5b` |
 
 ## Return to EspHub Bootloader
 

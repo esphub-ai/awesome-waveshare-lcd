@@ -1,0 +1,22 @@
+{
+  "id": "9fbf0070-aaaa-4e91-86cc-48de47a40f89",
+  "name": "ESP32-S3-LCD-2 LVGL Music Demo",
+  "description": "Official Waveshare ESP-IDF LVGL example for ESP32-S3-LCD-2: the stock LVGL v8 music player demo on the 240 × 320 ST7789 display.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-2"
+  ],
+  "tags": [
+    "demo"
+  ],
+  "author_id": "waveshare",
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-2/tree/f14e531459be068542671a669f3e87072d50824d/examples/esp-idf/06_lvgl_example",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/player-active.png"
+    }
+  ]
+}
