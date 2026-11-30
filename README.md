@@ -26,7 +26,7 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 - `waveshare/esp32-s3-lcd-5b`
 - `waveshare/esp32-s3-lcd-driver-board`
 
-## Projects (22)
+## Projects (24)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -35,10 +35,12 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 | `lcd-5-display-color-bars` | ESP32-S3-LCD-5 Display Color Bars | `waveshare/esp32-s3-lcd-5` |
 | `lcd-5b-display-color-bars` | ESP32-S3-LCD-5B Display Color Bars | `waveshare/esp32-s3-lcd-5b` |
 | `dualeye-lcd-1-28-hello-display` | ESP32-S3-DualEye-LCD-1.28 Hello Display | `waveshare/esp32-s3-dualeye-lcd-1-28` |
+| `lcd-0-85-factory-demo` | ESP32-S3-LCD-0.85 Factory Demo | `waveshare/esp32-s3-lcd-0-85` |
 | `lcd-1-28-hello-display` | ESP32-S3-LCD-1.28 Hello Display | `waveshare/esp32-s3-lcd-1-28` |
 | `lcd-1-3-hello-display` | ESP32-S3-LCD-1.3 Hello Display | `waveshare/esp32-s3-lcd-1-3` |
 | `lcd-1-47-hello-display` | ESP32-S3-LCD-1.47 Hello Display | `waveshare/esp32-s3-lcd-1-47` |
 | `lcd-1-47b-hello-display` | ESP32-S3-LCD-1.47B Hello Display | `waveshare/esp32-s3-lcd-1-47b` |
+| `lcd-1-54-factory-demo` | ESP32-S3-LCD-1.54 Factory Demo | `waveshare/esp32-s3-lcd-1-54` |
 | `lcd-1-69-hello-display` | ESP32-S3-LCD-1.69 Hello Display | `waveshare/esp32-s3-lcd-1-69` |
 | `lcd-1-85-hello-display` | ESP32-S3-LCD-1.85 Hello Display | `waveshare/esp32-s3-lcd-1-85` |
 | `lcd-1-9-factory-demo` | ESP32-S3-LCD-1.9 Factory Demo | `waveshare/esp32-s3-lcd-1-9` |
