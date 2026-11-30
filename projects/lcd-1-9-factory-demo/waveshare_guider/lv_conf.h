@@ -1,0 +1,14 @@
+#ifndef LV_CONF_H
+#define LV_CONF_H
+#define LV_COLOR_DEPTH 16
+#define LV_MEM_CUSTOM 1
+#define LV_MEMCPY_MEMSET_STD 1
+#define LV_FONT_MONTSERRAT_12 1
+#define LV_FONT_MONTSERRAT_16 1
+#if WAVESHARE_WIDE
+#define LV_FONT_FMT_TXT_LARGE 1
+#else
+#define LV_COLOR_16_SWAP 1
+#define LV_COLOR_SCREEN_TRANSP 1
+#endif
+#endif
