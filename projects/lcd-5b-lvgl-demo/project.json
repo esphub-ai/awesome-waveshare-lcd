@@ -1,0 +1,22 @@
+{
+  "id": "19ad394b-3b7a-4975-92da-a60112a84bd5",
+  "name": "ESP32-S3-LCD-5B LVGL v9 Widgets Demo",
+  "description": "Official Waveshare ESP-IDF LVGL example for ESP32-S3-LCD-5B: the stock LVGL v9 widgets demo on the 1024 × 600 RGB panel.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-5b"
+  ],
+  "tags": [
+    "demo"
+  ],
+  "author_id": "waveshare",
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-5/tree/77252e5ebd2f1ff9b06e22d8693903c960652669/examples/ESP-IDF/09_lvgl_v9_demo",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/analytics.png"
+    }
+  ]
+}
