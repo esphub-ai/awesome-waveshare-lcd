@@ -1,0 +1,12 @@
+{
+  "id": "e526ba41-2e9c-4ba8-bda8-eb845bd74612",
+  "name": "ESP32-S3-LCD-0.85 RGB Blink",
+  "description": "Blink the onboard addressable LEDs on GPIO48 at low brightness.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-0-85"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-0.85/blob/6fc190a0d5e89e4f4d5d5069c331311337f40f2e/example/Arduino-3.2.0/examples/03_ws2812b_example/03_ws2812b_example.ino"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "7ac3da7a-568d-4e0c-a638-ac688394248c",
+  "name": "ESP32-S3-LCD-2.8C Display Color Bars",
+  "description": "Show full-screen test bars using the panel timing, power and backlight settings for this board.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-2-8c"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-2.8C/ESP32-S3-LCD-2.8C-Demo.zip"
+}

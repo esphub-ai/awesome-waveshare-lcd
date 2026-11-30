@@ -1,0 +1,51 @@
+# awesome-waveshare-lcd
+
+EspHub projects and firmware examples for Waveshare ESP32 LCD series.
+
+## Supported Boards (21)
+
+- `waveshare/esp32-c3-lcd-0-71`
+- `waveshare/esp32-c3-lcd-1-47`
+- `waveshare/esp32-c6-lcd-1-47`
+- `waveshare/esp32-s3-dualeye-lcd-1-28`
+- `waveshare/esp32-s3-lcd-0-85`
+- `waveshare/esp32-s3-lcd-1-28`
+- `waveshare/esp32-s3-lcd-1-3`
+- `waveshare/esp32-s3-lcd-1-47`
+- `waveshare/esp32-s3-lcd-1-47b`
+- `waveshare/esp32-s3-lcd-1-54`
+- `waveshare/esp32-s3-lcd-1-69`
+- `waveshare/esp32-s3-lcd-1-85`
+- `waveshare/esp32-s3-lcd-1-9`
+- `waveshare/esp32-s3-lcd-2`
+- `waveshare/esp32-s3-lcd-2-8`
+- `waveshare/esp32-s3-lcd-2-8b`
+- `waveshare/esp32-s3-lcd-2-8c`
+- `waveshare/esp32-s3-lcd-3-16`
+- `waveshare/esp32-s3-lcd-5`
+- `waveshare/esp32-s3-lcd-5b`
+- `waveshare/esp32-s3-lcd-driver-board`
+
+## Projects (19)
+
+| Slug | Name | Boards |
+| --- | --- | --- |
+| `backlight` | Waveshare ESP32 LCD Backlight | `waveshare/esp32-s3-lcd-2-8b`, `waveshare/esp32-s3-lcd-3-16` |
+| `lcd-2-8c-display-color-bars` | ESP32-S3-LCD-2.8C Display Color Bars | `waveshare/esp32-s3-lcd-2-8c` |
+| `lcd-5-display-color-bars` | ESP32-S3-LCD-5 Display Color Bars | `waveshare/esp32-s3-lcd-5` |
+| `lcd-5b-display-color-bars` | ESP32-S3-LCD-5B Display Color Bars | `waveshare/esp32-s3-lcd-5b` |
+| `dualeye-lcd-1-28-hello-display` | ESP32-S3-DualEye-LCD-1.28 Hello Display | `waveshare/esp32-s3-dualeye-lcd-1-28` |
+| `lcd-1-28-hello-display` | ESP32-S3-LCD-1.28 Hello Display | `waveshare/esp32-s3-lcd-1-28` |
+| `lcd-1-3-hello-display` | ESP32-S3-LCD-1.3 Hello Display | `waveshare/esp32-s3-lcd-1-3` |
+| `lcd-1-47-hello-display` | ESP32-S3-LCD-1.47 Hello Display | `waveshare/esp32-s3-lcd-1-47` |
+| `lcd-1-47b-hello-display` | ESP32-S3-LCD-1.47B Hello Display | `waveshare/esp32-s3-lcd-1-47b` |
+| `lcd-1-54-hello-display` | ESP32-S3-LCD-1.54 Hello Display | `waveshare/esp32-s3-lcd-1-54` |
+| `lcd-1-69-hello-display` | ESP32-S3-LCD-1.69 Hello Display | `waveshare/esp32-s3-lcd-1-69` |
+| `lcd-1-85-hello-display` | ESP32-S3-LCD-1.85 Hello Display | `waveshare/esp32-s3-lcd-1-85` |
+| `lcd-1-9-hello-display` | ESP32-S3-LCD-1.9 Hello Display | `waveshare/esp32-s3-lcd-1-9` |
+| `lcd-2-hello-display` | ESP32-S3-LCD-2 Hello Display | `waveshare/esp32-s3-lcd-2` |
+| `lcd-2-8-hello-display` | ESP32-S3-LCD-2.8 Hello Display | `waveshare/esp32-s3-lcd-2-8` |
+| `lcd-driver-board-hello-display` | ESP32-S3-LCD-Driver-Board Hello Display | `waveshare/esp32-s3-lcd-driver-board` |
+| `rgb-blink` | ESP32-S3-LCD-0.85 RGB Blink | `waveshare/esp32-s3-lcd-0-85` |
+| `c3-lcd-chip-info` | ESP32-C3 LCD Chip Info | `waveshare/esp32-c3-lcd-0-71`, `waveshare/esp32-c3-lcd-1-47` |
+| `c6-lcd-1-47-chip-info` | ESP32-C6-LCD-1.47 Chip Info | `waveshare/esp32-c6-lcd-1-47` |

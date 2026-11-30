@@ -1,0 +1,12 @@
+{
+  "id": "4db779f9-ea40-43ce-9a08-7e555980dfb8",
+  "name": "ESP32-S3-LCD-1.69 Hello Display",
+  "description": "Draw three color bands and \u201cEspHub\u201d on the 240 \u00d7 280 ST7789 display.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-1-69"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-1.69/ESP32-S3-LCD-1.69_DemoCode.zip"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "d4981f63-ec2b-47fc-9338-1ee838a08143",
+  "name": "ESP32-S3-LCD-1.85 Hello Display",
+  "description": "Draw color bands and \u201cEspHub\u201d on the 360 \u00d7 360 ST77916 display over quad SPI.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-1-85"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://drive.google.com/file/d/1m4gzP47vtY57U4GV-e-k0dgPO_gMlUxB/view?usp=sharing"
+}

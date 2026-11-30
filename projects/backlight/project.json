@@ -1,0 +1,13 @@
+{
+  "id": "1fd0c157-4364-4d4e-9128-690d4ac7f58c",
+  "name": "Waveshare ESP32 LCD Backlight",
+  "description": "Pulse the LCD backlight on GPIO6. The rhythm identifies the running factory app.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-2-8b",
+    "waveshare/esp32-s3-lcd-3-16"
+  ],
+  "tags": [
+    "example"
+  ],
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-2.8B/ESP32-S3-LCD-2.8B-Demo.zip"
+}
