@@ -21,8 +21,16 @@ if(NOT "${_eh_agent_dir_name}" STREQUAL "eh_agent")
 endif()
 
 set(EXTRA_COMPONENT_DIRS "${EH_AGENT_DIR}")
+if(EXISTS "${EH_PROJECT_DIR}/components.cmake")
+    include("${EH_PROJECT_DIR}/components.cmake")
+endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(${EH_APP_NAME})
+
+if(EH_VENDOR_ENTRY_COMPONENT)
+    idf_component_get_property(main_library main COMPONENT_LIB)
+    target_link_libraries(${main_library} PRIVATE idf::${EH_VENDOR_ENTRY_COMPONENT})
+endif()
 
 if(EH_M5_BOARD_ID)
     foreach(component m5stack__m5gfx m5stack__m5unified main)

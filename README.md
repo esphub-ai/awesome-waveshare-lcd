@@ -26,7 +26,7 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 - `waveshare/esp32-s3-lcd-5b`
 - `waveshare/esp32-s3-lcd-driver-board`
 
-## Projects (30)
+## Projects (31)
 
 | Slug | Name | Boards |
 | --- | --- | --- |
@@ -60,6 +60,7 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 | `lcd-1-54-factory-demo` | ESP32-S3-LCD-1.54 Factory Demo | `waveshare/esp32-s3-lcd-1-54` |
 | `dualeye-lcd-1-28-music-player` | [ESP32-S3-DualEye-LCD-1.28 Music Player](https://esphub.ai/projects/d1de7a78-f262-4334-8abd-fcac4ca3da25) | `waveshare/esp32-s3-dualeye-lcd-1-28` |
 | `lcd-1-85-factory-demo` | [ESP32-S3-LCD-1.85 Factory Demo](https://esphub.ai/projects/3d2051b0-7b8a-4c03-ae28-d2bb6f4f5039) | `waveshare/esp32-s3-lcd-1-85` |
+| `lcd-driver-board-brookesia` | [Waveshare ESP32-S3-LCD Driver Board Brookesia Demo](https://esphub.ai/projects/7e3b0a39-a587-4441-ab35-39ff61689b98) | `waveshare/esp32-s3-lcd-driver-board` |
 
 ## Return to EspHub Bootloader
 
