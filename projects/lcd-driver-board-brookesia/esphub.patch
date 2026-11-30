@@ -1,0 +1,33 @@
+diff --git a/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/main/main.cpp b/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/waveshare_brookesia_demo/main.cpp
+similarity index 95%
+rename from ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/main/main.cpp
+rename to ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/waveshare_brookesia_demo/main.cpp
+--- a/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/main/main.cpp
++++ b/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/waveshare_brookesia_demo/main.cpp
+@@ -21,7 +21,7 @@
+ 
+ constexpr bool EXAMPLE_SHOW_MEM_INFO = false;
+ 
+-extern "C" void app_main(void)
++extern "C" void waveshare_brookesia_main(void)
+ {
+     ESP_UTILS_LOGI("Display ESP-Brookesia phone demo");
+     ESP_UTILS_CHECK_NULL_EXIT(bsp_display_start(), "Start display failed");
+diff --git a/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/main/CMakeLists.txt b/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/waveshare_brookesia_demo/CMakeLists.txt
+similarity index 95%
+rename from ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/main/CMakeLists.txt
+rename to ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/waveshare_brookesia_demo/CMakeLists.txt
+--- a/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/main/CMakeLists.txt
++++ b/ESP32-S3-LCD-Driver-Board/ESP-IDF/03_esp-brookesia/waveshare_brookesia_demo/CMakeLists.txt
+@@ -26,9 +26,11 @@
+     endif()
+ endfunction()
+ 
++if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+ get_component_library("lvgl" LVGL_LIB)
+ target_compile_options(
+     ${LVGL_LIB}
+     PUBLIC
+         "-Wno-attributes"
+ )
++endif()
