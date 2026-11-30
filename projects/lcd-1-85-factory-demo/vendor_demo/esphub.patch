@@ -1,6 +1,13 @@
 --- a/examples/esp-idf/ESP32-S3-LCD-1.85-Test/main/Wireless/Wireless.c
 +++ b/examples/esp-idf/ESP32-S3-LCD-1.85-Test/main/Wireless/Wireless.c
-@@ -8,14 +8,7 @@
+@@ -1,4 +1,6 @@
+ #include "Wireless.h"
++#include "eh_agent_ext.h"
++#include <stdlib.h>
+ 
+ uint16_t BLE_NUM = 0;
+ uint16_t WIFI_NUM = 0;
+@@ -8,14 +10,7 @@
  bool BLE_Scan_Finish = 0;
  void Wireless_Init(void)
  {
@@ -16,7 +23,7 @@
      xTaskCreatePinnedToCore(
          WIFI_Init, 
          "WIFI task",
-@@ -37,15 +30,12 @@
+@@ -37,14 +32,6 @@
  
  void WIFI_Init(void *arg)
  {
@@ -28,27 +35,36 @@
 -    esp_wifi_set_mode(WIFI_MODE_STA);              
 -    esp_wifi_start();                            
 -
--    WIFI_NUM = WIFI_Scan();
-+    for (int attempt = 0; attempt < 20 && !WiFi_Scan_Finish; ++attempt) {
-+        WIFI_NUM = WIFI_Scan();
-+        if (!WiFi_Scan_Finish) {
-+            vTaskDelay(pdMS_TO_TICKS(500));
-+        }
-+    }
+     WIFI_NUM = WIFI_Scan();
      printf("WIFI:%d\r\n",WIFI_NUM);
      
-     vTaskDelete(NULL);
-@@ -53,9 +43,10 @@
+@@ -52,16 +39,19 @@
+ }
  uint16_t WIFI_Scan(void)
  {
-     uint16_t ap_count = 0;
+-    uint16_t ap_count = 0;
 -    esp_wifi_scan_start(NULL, true);
 -    ESP_ERROR_CHECK(esp_wifi_scan_get_ap_num(&ap_count));
 -    esp_wifi_scan_stop();
-+    if (esp_wifi_scan_start(NULL, true) != ESP_OK ||
-+        esp_wifi_scan_get_ap_num(&ap_count) != ESP_OK) {
+-    WiFi_Scan_Finish =1;
+-    if(BLE_Scan_Finish == 1)
+-        Scan_finish = 1;
+-    if(WiFi_Scan_Finish == 1)
+-        Scan_finish = 1;
+-    return ap_count;
++    const int capacity = 64;
++    eh_ap_t *aps = calloc(capacity, sizeof(*aps));
++    if (aps == NULL) {
 +        return 0;
 +    }
-     WiFi_Scan_Finish =1;
-     if(BLE_Scan_Finish == 1)
-         Scan_finish = 1;
++    int ap_count = eh_wifi_scan(aps, capacity, 10000);
++    free(aps);
++    if (ap_count < 0) {
++        return 0;
++    }
++    WiFi_Scan_Finish = true;
++    Scan_finish = true;
++    return (uint16_t) ap_count;
+ }
+ 
+ 

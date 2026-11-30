@@ -55,7 +55,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
 endif()
 
 idf_component_register(SRCS ${sources} PRIV_INCLUDE_DIRS ${includes}
-    PRIV_REQUIRES driver esp_adc esp_lcd esp_timer esp_wifi esp_netif esp_event nvs_flash
+    PRIV_REQUIRES eh_agent driver esp_adc esp_lcd esp_timer esp_wifi esp_netif esp_event nvs_flash
                   fatfs sdmmc spi_flash bt)
 
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
