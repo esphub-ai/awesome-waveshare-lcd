@@ -49,3 +49,14 @@ EspHub projects and firmware examples for Waveshare ESP32 LCD series.
 | `rgb-blink` | ESP32-S3-LCD-0.85 RGB Blink | `waveshare/esp32-s3-lcd-0-85` |
 | `c3-lcd-chip-info` | ESP32-C3 LCD Chip Info | `waveshare/esp32-c3-lcd-0-71`, `waveshare/esp32-c3-lcd-1-47` |
 | `c6-lcd-1-47-chip-info` | ESP32-C6-LCD-1.47 Chip Info | `waveshare/esp32-c6-lcd-1-47` |
+
+## Return to EspHub Bootloader
+
+Hold the listed button while powering on the board. Keep it pressed until the application samples it at startup.
+
+| Board | Button |
+|---|---|
+| `waveshare/esp32-s3-lcd-0-85` | PLUS |
+| `waveshare/esp32-s3-lcd-1-54` | PLUS |
+
+For an in-app **Return to EspHub Bootloader** action, include `eh_agent.h` and call `eh_enter_bootloader()` after `eh_agent_start()` succeeds. The device restarts on success. If the call returns an error, report it in the application.
