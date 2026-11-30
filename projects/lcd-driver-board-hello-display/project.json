@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-Driver-Board/blob/e6713765bdb003ce2fc310b90626cab95d6dc2bc/ESP32-S3-LCD-Driver-Board/ESP-IDF/01_easytest/main/main.c"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-Driver-Board/blob/e6713765bdb003ce2fc310b90626cab95d6dc2bc/ESP32-S3-LCD-Driver-Board/ESP-IDF/01_easytest/main/main.c",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

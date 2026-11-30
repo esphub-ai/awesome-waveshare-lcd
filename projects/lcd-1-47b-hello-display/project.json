@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-1.47B/ESP32-S3-LCD-1.47B-Demo.zip"
+  "upstream": "https://files.waveshare.com/wiki/ESP32-S3-LCD-1.47B/ESP32-S3-LCD-1.47B-Demo.zip",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

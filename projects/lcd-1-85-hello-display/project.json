@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://drive.google.com/file/d/1m4gzP47vtY57U4GV-e-k0dgPO_gMlUxB/view?usp=sharing"
+  "upstream": "https://drive.google.com/file/d/1m4gzP47vtY57U4GV-e-k0dgPO_gMlUxB/view?usp=sharing",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

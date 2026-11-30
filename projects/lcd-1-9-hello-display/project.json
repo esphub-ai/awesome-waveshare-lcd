@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-1.9/blob/0d79f909069ebe40ef653fd8fc2cc2485a771480/02_Example/Arduino/07_Hello_World_GFX/07_Hello_World_GFX.ino"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-1.9/blob/0d79f909069ebe40ef653fd8fc2cc2485a771480/02_Example/Arduino/07_Hello_World_GFX/07_Hello_World_GFX.ino",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }

@@ -8,5 +8,11 @@
   "tags": [
     "example"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-0.85/blob/6fc190a0d5e89e4f4d5d5069c331311337f40f2e/example/Arduino-3.2.0/examples/03_ws2812b_example/03_ws2812b_example.ino"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-0.85/blob/6fc190a0d5e89e4f4d5d5069c331311337f40f2e/example/Arduino-3.2.0/examples/03_ws2812b_example/03_ws2812b_example.ino",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    }
+  ]
 }
