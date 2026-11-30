@@ -1,0 +1,3 @@
+dependencies:
+  lcd5_lvgl:
+    path: "${EH_PROJECT_DIR}/lcd5_lvgl"

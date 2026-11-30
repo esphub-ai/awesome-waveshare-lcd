@@ -1,0 +1,13 @@
+# esp_lvgl_port also supports LVGL 9, whose registry candidates reference
+# these flags during dependency resolution. The pinned LVGL 8 lacks them.
+config LV_USE_LIBJPEG_TURBO
+    bool "LVGL 9 libjpeg-turbo dependency (keep disabled with LVGL 8)"
+    default n
+
+config LV_USE_LIBPNG
+    bool "LVGL 9 libpng dependency (keep disabled with LVGL 8)"
+    default n
+
+config LV_USE_LZ4
+    bool "LVGL 9 LZ4 dependency (keep disabled with LVGL 8)"
+    default n
