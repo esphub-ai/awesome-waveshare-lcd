@@ -1,0 +1,22 @@
+{
+  "id": "8ec6553b-d0cb-4c3c-b9db-45010a7f3b94",
+  "name": "ESP32-S3-LCD-0.85 Factory Demo",
+  "description": "Official Waveshare native ESP-IDF factory firmware with RGB, system information and Wi-Fi scan tiles.",
+  "boards": [
+    "waveshare/esp32-s3-lcd-0-85"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-LCD-0.85/tree/6fc190a0d5e89e4f4d5d5069c331311337f40f2e/example/ESP-IDF-5.5.1/01_factory/ESP32-S3-LCD-0.85",
+  "author_id": "waveshare",
+  "tags": [
+    "factory"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/wifi.png"
+    }
+  ]
+}
