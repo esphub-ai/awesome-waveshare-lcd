@@ -1,7 +1,7 @@
 {
   "id": "d4981f63-ec2b-47fc-9338-1ee838a08143",
   "name": "ESP32-S3-LCD-1.85 Hello Display",
-  "description": "Draw color bands and \u201cEspHub\u201d on the 360 \u00d7 360 ST77916 display over quad SPI.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-LCD-1.85 based on the Waveshare board demo package. Draw color bands and “EspHub” on the 360 × 360 ST77916 display over quad SPI.",
   "boards": [
     "waveshare/esp32-s3-lcd-1-85"
   ],

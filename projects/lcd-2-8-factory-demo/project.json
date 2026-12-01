@@ -1,7 +1,7 @@
 {
   "id": "62d44ea6-e442-4d5c-b6f3-69ef68b92604",
   "name": "ESP32-S3-LCD-2.8 Factory Demo",
-  "description": "Official Waveshare ESP-IDF factory firmware with board diagnostics and an SD card MP3 player.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-LCD-2.8 (commit da25c942) for Waveshare ESP32-S3-LCD-2.8. Official Waveshare ESP-IDF factory firmware with board diagnostics and an SD card MP3 player.",
   "boards": [
     "waveshare/esp32-s3-lcd-2-8"
   ],

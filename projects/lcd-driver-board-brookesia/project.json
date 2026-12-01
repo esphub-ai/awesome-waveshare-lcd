@@ -1,7 +1,7 @@
 {
   "id": "7e3b0a39-a587-4441-ab35-39ff61689b98",
   "name": "Waveshare ESP32-S3-LCD Driver Board Brookesia Demo",
-  "description": "Official Waveshare ESP-Brookesia phone launcher and SquareLine demo on the external 240×320 LCD.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-LCD-Driver-Board (commit e6713765) for Waveshare ESP32-S3-LCD-Driver-Board. Official Waveshare ESP-Brookesia phone launcher and SquareLine demo on the external 240×320 LCD.",
   "boards": [
     "waveshare/esp32-s3-lcd-driver-board"
   ],
