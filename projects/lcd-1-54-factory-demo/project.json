@@ -1,7 +1,7 @@
 {
   "id": "95a9e938-543d-4534-9a1e-eb36a4e173fb",
   "name": "ESP32-S3-LCD-1.54 Factory Demo",
-  "description": "Official Waveshare native ESP-IDF factory firmware with RGB, system information, QMI8658 and Wi-Fi scan tiles for the button-operated LCD board.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-1.54 (commit cf676aa6) for Waveshare ESP32-S3-LCD-1.54. Official Waveshare native ESP-IDF factory firmware with RGB, system information, QMI8658 and Wi-Fi scan tiles for the button-operated LCD board.",
   "boards": [
     "waveshare/esp32-s3-lcd-1-54"
   ],

@@ -1,7 +1,7 @@
 {
   "id": "7d13b2e3-7456-4ebb-b689-335856cdd124",
   "name": "ESP32-C3 LCD Chip Info",
-  "description": "Print the chip revision, physical flash size, and radio features on the serial console.",
+  "description": "EspHub adaptation for Waveshare ESP32-C3-LCD-0.71 and Waveshare ESP32-C3-LCD-1.47 based on espressif/esp-idf hello world example (commit f5c3654a). Print the chip revision, physical flash size, and radio features on the serial console.",
   "boards": [
     "waveshare/esp32-c3-lcd-0-71",
     "waveshare/esp32-c3-lcd-1-47"

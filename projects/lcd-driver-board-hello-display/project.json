@@ -1,7 +1,7 @@
 {
   "id": "74c60e84-2e84-494c-bf32-e65a7747d98d",
   "name": "ESP32-S3-LCD-Driver-Board Hello Display",
-  "description": "Draw color bands on a connected 240 \u00d7 240 SPI ST7789 panel using the board\u2019s LCD connector.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-LCD-Driver-Board based on waveshareteam/ESP32-S3-LCD-Driver-Board (commit e6713765). Draw color bands on a connected 240 × 240 SPI ST7789 panel using the board’s LCD connector.",
   "boards": [
     "waveshare/esp32-s3-lcd-driver-board"
   ],

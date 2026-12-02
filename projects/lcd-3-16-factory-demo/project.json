@@ -1,7 +1,7 @@
 {
   "id": "b07d1ffd-5e22-4849-b703-4ac9eb65f273",
   "name": "ESP32-S3-LCD-3.16 Factory Demo",
-  "description": "Official Waveshare native ESP-IDF factory firmware. RGB test and diagnostic carousel with system, SD card, RTC, IMU and radio status.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-LCD-3.16 (commit 0297c428) for Waveshare ESP32-S3-LCD-3.16. Official Waveshare native ESP-IDF factory firmware. RGB test and diagnostic carousel with system, SD card, RTC, IMU and radio status.",
   "boards": [
     "waveshare/esp32-s3-lcd-3-16"
   ],
