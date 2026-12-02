@@ -1,5 +1,5 @@
 {
-  "id": "d1de7a78-f262-4334-8abd-fcac4ca3da25",
+  "id": "e02068c8-49b3-473c-b787-e020069b76e5",
   "name": "ESP32-S3-DualEye-LCD-1.28 Music Player",
   "description": "EspHub port of waveshareteam/ESP32-S3-DualEye-LCD-1.28 (commit 51da43c7) for Waveshare ESP32-S3-DualEye-LCD-1.28. Official Waveshare dual-screen LCD music player with board diagnostics, SD-card MP3 playback, and ESP-SR voice commands.",
   "boards": [
@@ -18,5 +18,6 @@
     {
       "file": "images/status.png"
     }
-  ]
+  ],
+  "sync_metadata": false
 }
