@@ -1,5 +1,5 @@
 {
-  "id": "7175796a-4bc3-4463-af87-2ac6ed02e525",
+  "id": "3a59ef21-d6f0-487d-9910-645880ab9055",
   "name": "ESP32-S3-LCD-5 LVGL v9 Widgets Demo",
   "description": "EspHub port of waveshareteam/ESP32-S3-Touch-LCD-5 (commit 77252e5e) for Waveshare ESP32-S3-LCD-5. Official Waveshare ESP-IDF LVGL example for ESP32-S3-LCD-5: the stock LVGL v9 widgets demo on the 800 × 480 RGB panel.",
   "boards": [
@@ -18,5 +18,6 @@
     {
       "file": "images/analytics.png"
     }
-  ]
+  ],
+  "sync_metadata": false
 }

@@ -53,37 +53,21 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const { sdk, projects } = await validateRepo();
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   const expectedSlugs = [
-    "backlight",
-    "c3-lcd-chip-info",
-    "c6-lcd-1-47-chip-info",
-    "dualeye-lcd-1-28-hello-display",
     "dualeye-lcd-1-28-music-player",
     "lcd-0-85-factory-demo",
-    "lcd-1-28-hello-display",
     "lcd-1-3-factory-demo",
-    "lcd-1-3-hello-display",
-    "lcd-1-47-hello-display",
-    "lcd-1-47b-hello-display",
     "lcd-1-54-factory-demo",
-    "lcd-1-69-hello-display",
     "lcd-1-69-lvgl-demo",
     "lcd-1-85-factory-demo",
-    "lcd-1-85-hello-display",
     "lcd-1-9-factory-demo",
     "lcd-2-8-factory-demo",
-    "lcd-2-8-hello-display",
     "lcd-2-8b-factory-demo",
-    "lcd-2-8c-display-color-bars",
     "lcd-2-8c-factory-demo",
-    "lcd-2-hello-display",
     "lcd-2-lvgl-demo",
     "lcd-3-16-factory-demo",
-    "lcd-5-display-color-bars",
     "lcd-5-lvgl-demo",
-    "lcd-5b-display-color-bars",
     "lcd-5b-lvgl-demo",
     "lcd-driver-board-brookesia",
-    "lcd-driver-board-hello-display",
   ];
   assert.equal(projects.length, expectedSlugs.length);
   const slugs = projects.map((p) => p.slug);
@@ -99,7 +83,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 33);
+  assert.equal(totalTargets, 15);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
@@ -113,15 +97,15 @@ test("detectImageContentType checks magic headers and extensions", () => {
 
 test("planBuilds handles initial push, code edits, metadata-only edits, shared inputs, board filter, and tags", async () => {
   const { projects } = await validateRepo();
-  const all = projects.map((p) => ({ slug: p.slug, boards: p.boards }));
+  const all = projects.map((p) => ({ slug: p.slug, boards: p.boards, sync_metadata: p.sync_metadata }));
   const sha = "a".repeat(40);
-  const sample = all.find((p) => p.slug === "backlight");
+  const sample = all.find((p) => p.slug === "lcd-0-85-factory-demo");
   assert.ok(sample);
 
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 33);
+  assert.equal(initial.buildTargets.length, 15);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -154,7 +138,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 33);
+  assert.equal(sharedEdit.buildTargets.length, 15);
 
   const boardFiltered = planBuilds({
     allProjects: all,
@@ -176,7 +160,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 33);
+  assert.equal(tagged.buildTargets.length, 15);
   assert.equal(tagged.publish, true);
 });
 
